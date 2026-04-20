@@ -38,10 +38,8 @@ The model is trained/evaluated on the **Y channel** (luminance), because human v
 
 The notebook creates/uses:
 
-- `./processed_data/T91_x{SCALE}.h5` (training patches)
-- `./processed_data/Set5_x{SCALE}.h5` (evaluation images)
-
-These are generated artifacts and are intentionally ignored by git (see `.gitignore`).
+- T91_x{SCALE}.h5` (training patches)
+- Set5_x{SCALE}.h5` (evaluation images)
 
 ### 4) SRCNN model architecture (3-layer CNN)
 
@@ -81,7 +79,7 @@ PSNR is computed on normalized images (range \([0, 1]\)) on the Y channel:
 
 ## How to run
 
-### Option A: Google Colab (recommended)
+###  Google Colab 
 
 The notebooks are written for **Google Colab** and mount Google Drive:
 
@@ -92,20 +90,10 @@ The notebooks are written for **Google Colab** and mount Google Drive:
    - `SET5_PATH = '/content/drive/MyDrive/Set5/original'`
 4. Run the notebook top-to-bottom
 
-### Option B: Local Python
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-Then run the notebooks locally (you will need to update the dataset paths since Drive mount won’t apply).
-
-## Project limitations (observed)
+## Project limitations 
 
 The model is trained to correct **bicubic downscale → bicubic upscale** artifacts. When you feed real-world LR images that were degraded differently (noise/compression/unknown blur), outputs may remain blurry because the degradation pattern differs from training.
 
 ## Notes on SRResNet comparison
 
-The project includes a comparison notebook for SRResNet, but full training was limited by available compute/time (as documented in the report). The focus of this repo is therefore a strong end-to-end SRCNN implementation and evaluation.
+The project includes a comparison notebook for SRResNet, but full training was limited by available compute/time. The focus of this repo is therefore a strong end-to-end SRCNN implementation and evaluation.
